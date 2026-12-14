@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sort Names Alphabetically</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      padding: 20px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    input {
+      padding: 6px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 16px;
+      color: white;
+      background: #007bff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #nameList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    #nameList li {
+      padding: 12px 14px;
+      font-size: 18px;
+    }
+    #nameList li:nth-child(even) {
+      background: #eef4ff;
+    }
+    #nameList li:hover {
+      background: #cfe2ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>5. Sort Names Alphabetically</h2>
+
+    <div class="controls">
+      <input type="text" id="nameInput" placeholder="Enter a name">
+      <button id="addBtn">Add Name</button>
+      <button id="sortBtn">Sort</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <ul id="nameList"></ul>
+  </div>
+
+  <script>
+    let names = [];
+
+    const input = document.getElementById("nameInput");
+    const list = document.getElementById("nameList");
+
+    function displayNames() {
+      list.innerHTML = "";
+      names.forEach(function (name) {
+        const li = document.createElement("li");
+        li.textContent = name;
+        list.appendChild(li);
+      });
+    }
+
+    function addName() {
+      const name = input.value.trim();
+
+      if (name === "") {
+        alert("Please enter a name.");
+        return;
+      }
+
+      names.push(name);
+      input.value = "";
+      input.focus();
+      displayNames();
+    }
+
+    document.getElementById("addBtn").addEventListener("click", addName);
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") addName();
+    });
+
+    document.getElementById("sortBtn").addEventListener("click", function () {
+      names.sort((a, b) => a.localeCompare(b));
+      displayNames();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      names = [];
+      input.value = "";
+      displayNames();
+    });
+  </script>
+</body>
+</html>
